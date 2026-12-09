@@ -1,81 +1,142 @@
-## 📝 Desenvolvimento — Modelos e Git
+## 📝 Desenvolvimento — FLUXO
 
-### 1. Verificar alterações no Git
+### 1. Preparação do ambiente
 
-```bash
-git status
-```
-Verifica quais arquivos foram modificados, criados ou estão prontos para commit.
-
-### 2. Criar uma nova branch
+**Criar o ambiente virtual:**
 
 ```bash
-git switch -c feature/modelos-transacao
+py -m venv venv
 ```
-Cria uma branch para desenvolver os modelos de categorias e transações, sem alterar diretamente a `main`.
 
-### 3. Conferir a branch atual
+**Ativar o ambiente virtual (PowerShell):**
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**Instalar as dependências do projeto:**
 
 ```bash
-git branch
+python -m pip install -r requirements.txt
 ```
-Lista as branches existentes. O `*` indica a branch em que estamos trabalhando.
 
-### 4. Adicionar alterações
+### 2. Executar o projeto Django
+
+**Iniciar o servidor local:**
 
 ```bash
-git add .
+python manage.py runserver
 ```
-Adiciona os arquivos modificados e novos à área de preparação do Git.
 
-### 5. Conferir arquivos preparados
+Acessar pelo navegador:
+
+```text
+http://127.0.0.1:8000/
+```
+
+Painel administrativo:
+
+```text
+http://127.0.0.1:8000/admin/
+```
+
+**Criar um superusuário (quando necessário):**
 
 ```bash
-git status
+python manage.py createsuperuser
 ```
-Verifica quais arquivos serão incluídos no próximo commit.
 
-### 6. Criar um commit
+### 3. Desenvolvimento dos modelos
 
-```bash
-git commit -m "feat: cria modelos de categorias e transacoes"
-```
-Registra as alterações realizadas, com uma mensagem que descreve o desenvolvimento.
+Arquivo utilizado: `financeiro/models.py`
 
-### 7. Enviar a branch para o GitHub
+Modelos desenvolvidos:
 
-```bash
-git push -u origin feature/modelos-transacao
-```
-Publica a branch e suas alterações no repositório remoto do GitHub.
+- `Categoria`: nome, tipo e status de ativação.
+- `Transacao`: descrição, valor, data, categoria, status e data de pagamento.
 
----
+Também foram implementados:
+- Relacionamento com `ForeignKey`.
+- Proteção de categorias com `on_delete=models.PROTECT`.
+- Opções de status com `choices`.
+- Data atual com `date.today()`.
+- Método `save()` personalizado para controlar a data de pagamento.
 
-### 💡 Comandos Django utilizados
+### 4. Verificar os modelos
 
 ```bash
 python manage.py check
 ```
-Verifica se existem problemas nos modelos e nas configurações do projeto.
+
+Verifica se existem problemas na configuração do Django.
+
+### 5. Criar as migrações
 
 ```bash
 python manage.py makemigrations
 ```
-Cria os arquivos de migração com base nas alterações dos modelos.
+
+Gera os arquivos de migração a partir das alterações nos modelos.
+
+### 6. Aplicar as migrações
 
 ```bash
 python manage.py migrate
 ```
-Aplica as migrações ao banco de dados SQLite.
+
+Aplica as alterações ao banco de dados SQLite.
+
+### 7. Configurar o Git e GitHub
+
+**Verificar alterações:**
+
+```bash
+git status
+```
+
+**Criar uma nova branch:**
+
+```bash
+git switch -c feature/modelos-transacao
+```
+
+**Conferir as branches:**
+
+```bash
+git branch
+```
+
+**Adicionar os arquivos modificados e novos:**
+
+```bash
+git add .
+```
+
+**Conferir os arquivos preparados:**
+
+```bash
+git status
+```
+
+**Criar um commit:**
+
+```bash
+git commit -m "feat: cria modelos de categorias e transacoes"
+```
+
+**Enviar a branch ao GitHub:**
+
+```bash
+git push -u origin feature/modelos-transacao
+```
 
 ---
 
 ### 📌 Resultado do desenvolvimento
 
-- Criação dos modelos `Categoria` e `Transacao`.
-- Configuração dos campos e relacionamentos.
-- Implementação dos status Paga e Pendente.
-- Implementação da lógica automática da data de pagamento.
-- Criação do campo `ativo` para categorias.
-- Verificação e aplicação das migrações.
-- Publicação das alterações na branch `feature/modelos-transacao`.
+- Ambiente virtual configurado.
+- Dependências instaladas.
+- Modelos `Categoria` e `Transacao` desenvolvidos.
+- Regras de pagamento implementadas.
+- Migrações criadas e aplicadas.
+- Branch `feature/modelos-transacao` publicada no GitHub.
